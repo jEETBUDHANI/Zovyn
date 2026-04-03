@@ -1,0 +1,118 @@
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  opacity: 0;
+  animation: fadeIn 0.4s ease 0.1s forwards;
+}
+
+@media (max-width: 900px) {
+  .summary-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.summary-card {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(20px);
+  cursor: default;
+  transition: all var(--transition-normal);
+  opacity: 0;
+}
+
+.summary-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-color-hover);
+  box-shadow: var(--shadow-md);
+}
+
+/* Type-specific border accents */
+.summary-card--balance { border-top: 2px solid var(--color-balance); }
+.summary-card--income  { border-top: 2px solid var(--color-income); }
+.summary-card--expense { border-top: 2px solid var(--color-expense); }
+
+/* Top Row */
+.summary-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+}
+
+.summary-card__label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.summary-card__icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.summary-card__icon-wrap--balance  { background: var(--color-balance-bg); color: var(--color-balance); }
+.summary-card__icon-wrap--income   { background: var(--color-income-bg);  color: var(--color-income); }
+.summary-card__icon-wrap--expense  { background: var(--color-expense-bg); color: var(--color-expense); }
+
+/* Value */
+.summary-card__value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-sm);
+  line-height: 1;
+}
+
+/* Change indicator */
+.summary-card__change {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+.summary-card__change--up   { background: var(--color-income-bg);  color: var(--color-income); }
+.summary-card__change--down { background: var(--color-expense-bg); color: var(--color-expense); }
+
+/* Ambient glow */
+.summary-card__glow {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  right: -30px;
+  bottom: -30px;
+  pointer-events: none;
+  opacity: 0.08;
+  transition: opacity var(--transition-normal);
+}
+
+.summary-card__glow--balance { background: var(--color-balance); }
+.summary-card__glow--income  { background: var(--color-income); }
+.summary-card__glow--expense { background: var(--color-expense); }
+
+.summary-card:hover .summary-card__glow {
+  opacity: 0.18;
+}

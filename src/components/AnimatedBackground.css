@@ -1,0 +1,72 @@
+.animated-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #000;         /* Pure black */
+}
+
+/* ===== STREAK LAYER ===== */
+.streaks-layer {
+  position: absolute;
+  inset: 0;
+  /* Diagonal angle — like a metro rushing past */
+  transform: rotate(-12deg) translateY(-10%);
+  width: 100%;
+  height: 130%;
+}
+
+/* ===== INDIVIDUAL STREAK ===== */
+.streak {
+  position: absolute;
+  left: -70%;            /* Start fully offscreen left */
+  border-radius: 100px;
+
+  /* Pure white gradient — bright center, fade on both ends */
+  background: linear-gradient(
+    90deg,
+    transparent     0%,
+    rgba(255,255,255,0.15) 10%,
+    rgba(255,255,255,0.85) 40%,
+    rgba(255,255,255,1.00) 55%,
+    rgba(255,255,255,0.80) 70%,
+    rgba(255,255,255,0.10) 90%,
+    transparent     100%
+  );
+
+  /* Soft white glow */
+  box-shadow:
+    0 0 6px 2px rgba(255, 255, 255, 0.18),
+    0 0 16px 4px rgba(255, 255, 255, 0.08);
+
+  animation: metro-fly linear infinite;
+  will-change: transform;
+}
+
+/* ===== METRO FLY KEYFRAME ===== */
+@keyframes metro-fly {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    /* Fly across the full viewport and beyond */
+    transform: translateX(260%);
+    opacity: 0;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .streak {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
